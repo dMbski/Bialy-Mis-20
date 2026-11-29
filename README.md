@@ -1,9 +1,7 @@
 
 # *Bialy-Mis-20* (White Bear 2.0)
-<img width="160" height="160" alt="bialy-mis-20" src="https://github.com/user-attachments/assets/80de518c-e3b1-4aa5-ac87-573f3fc5c5d9" />
 Program for verification of the contractor on the "White List" of Polish VAT taxpayers. This aspect of doing business concerns Polish companies.
-
-Program do weryfikacji kontrahenta na "Białej Liście" podatników VAT (https://wykazpodatnikowvat.mf.gov.pl/).
+<img width="160" height="160" alt="bialy-mis-20" src="https://github.com/user-attachments/assets/80de518c-e3b1-4aa5-ac87-573f3fc5c5d9" />Program do weryfikacji kontrahenta na "Białej Liście" podatników VAT (https://wykazpodatnikowvat.mf.gov.pl/).
 Wynik pozytywnej weryfikacji, automatycznie zapisywany jest na dysku komputera.
 
 Dzięki elektronicznemu przechowywaniu wyników z ich unikalną sygnaturą (nadawaną przez system Ministerstwa Finansów) unikasz niepotrzebnych wydruków papierowych.
@@ -34,3 +32,9 @@ Wyszukiwanie online
 Wyszukiwanie w zapisanych potwierdzeniach
 
 <img width="802" height="647" alt="bialy-mis20-wyszukanie-lokalne" src="https://github.com/user-attachments/assets/7514fc45-573f-4e43-b9bd-d8bac8202fd6" />
+
+W programie wykorzystane są:
+- Abbrevia a compression toolkit https://github.com/TurboPack/Abbrevia
+- Pixie a lightweight HTML/CSS rendering engine https://github.com/laoqiuqiu/pixie
+- Synapse a TCP/IP library https://github.com/geby/synapse
+- Biblioteki OpenSSL 3.x.x (included in installation file)
