@@ -5,7 +5,7 @@ unit bmhelpers;
 interface
 
 uses
-  Classes, SysUtils, Dialogs, fpjson, jsonparser;
+  Classes, SysUtils, Dialogs, fpjson, jsonparser, fileinfo, winpeimagereader;
 
 const
   cColorWarning = $00C8C8FF;
@@ -36,6 +36,7 @@ function ListFilesSorted(Path: string; SList: TStringList; Mask: string;
   FilterStr: string = ''): integer;
 function SmartWrap(src: string; linesize: integer; lineend: string;
   bestbreak: string): string;
+function GetAppVersion(appfilename: string): string;
 
 implementation
 
@@ -707,6 +708,24 @@ begin
   end;
 
   Result := Result + Copy(src, p, MaxInt);   // ostatnia linia bez lineend
+end;
+
+function GetAppVersion(appfilename: string): string;
+var
+  fileinfo: TFileVersionInfo;
+begin
+  Result := '';
+  if appfilename = '' then Exit;
+  if (not FileExists(appfilename)) then Exit;
+  try
+    fileinfo := TFileVersionInfo.Create(nil);
+    fileinfo.FileName:= appfilename;
+    fileinfo.ReadFileInfo;
+    Result := fileinfo.VersionStrings.Values['FileVersion'];
+  finally
+    fileinfo.Free;
+  end;
+
 end;
 
 end.

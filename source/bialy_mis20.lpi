@@ -26,7 +26,7 @@
       <AutoIncrementBuild Value="True"/>
       <MajorVersionNr Value="2"/>
       <RevisionNr Value="1"/>
-      <BuildNr Value="16"/>
+      <BuildNr Value="22"/>
       <Language Value="0415"/>
       <StringTable Comments="https://github.com/dMbski/Bialy-Mis-20" CompanyName="dMb soft" LegalCopyright="dMb soft Damian Brzozowski" ProductName="Biały Miś 2.0" ProductVersion="2.0"/>
     </VersionInfo>
@@ -63,6 +63,12 @@
               </Win32>
             </Options>
           </Linking>
+          <Other>
+            <ExecuteAfter>
+              <Command Value="&quot;C:\Program Files\PowerShell\7\pwsh.exe&quot; -NoProfile -ExecutionPolicy Bypass -File &quot;D:\!certyficate\signbm.ps1&quot;"/>
+              <CompileReasons Compile="False" Run="False"/>
+            </ExecuteAfter>
+          </Other>
         </CompilerOptions>
       </Item>
     </BuildModes>
@@ -70,6 +76,7 @@
       <Version Value="2"/>
       <DestinationDirectory Value="C:\Users\praca\Downloads\lazarus"/>
       <UseFileFilters Value="True"/>
+      <FileFilter Value="*.(pas|pp|inc|lpr|lfm|lrs|lpi|lpk|xml|sh|png|rc)"/>
     </PublishOptions>
     <RunParams>
       <FormatVersion Value="2"/>
@@ -113,6 +120,82 @@
         <Filename Value="bmhelpers.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit>
+      <Unit>
+        <Filename Value="ilist01-search_32dp_1F1F1F_FILL0_wght400_GRAD0_opsz40.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="ilist02-travel_explore_32dp_0FAF0F_FILL0_wght400_GRAD0_opsz40.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="ilist03-database_search_32dp_BF0F0F_FILL0_wght400_GRAD0_opsz40.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="ilist04-clear_all_32dp_1F1F1F_FILL0_wght400_GRAD0_opsz40.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="ilist05-home_32dp_0F0FBF_FILL0_wght400_GRAD0_opsz40.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="ilist06-exit_to_app_32dp_1F1F1F_FILL0_wght400_GRAD0_opsz40.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="ilist07-info_32dp_1F1F1F_FILL0_wght400_GRAD0_opsz40.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="ilist08-settings_32dp_1F1F1F_FILL0_wght400_GRAD0_opsz40.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="ilist09-print_32dp_0F0F0F_FILL0_wght400_GRAD0_opsz40.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="ilist10-picture_as_pdf_32dp_7F1F1F_FILL0_wght400_GRAD0_opsz40.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="res_ilist.rc"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="res_image.rc"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="res_string.rc"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="res_string-about1.html"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="res_string-about2.html"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="res_string-blank1.html"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="res_string-config1.html"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="res_string-verification1.html"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
+      <Unit>
+        <Filename Value="res_image_bialymis1.png"/>
+        <IsPartOfProject Value="True"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -141,17 +224,4 @@
       </Options>
     </Linking>
   </CompilerOptions>
-  <Debugging>
-    <Exceptions>
-      <Item>
-        <Name Value="EAbort"/>
-      </Item>
-      <Item>
-        <Name Value="ECodetoolError"/>
-      </Item>
-      <Item>
-        <Name Value="EFOpenError"/>
-      </Item>
-    </Exceptions>
-  </Debugging>
 </CONFIG>

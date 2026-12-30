@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus, StdCtrls,
-  ComCtrls, Buttons, ExtCtrls, Windows, LCLIntf, EditBtn, IniFiles,
+  ComCtrls, Buttons, ExtCtrls, Windows, LCLIntf, EditBtn, IniFiles, ImgList,
   Pixie.HtmlView, Pixie.Element, Pixie.ElTextInput, Pixie.Document,
   Pixie.PdfExport, bmhelpers, httpsend, ssl_openssl3, Printers, AbZipper,
   AbArcTyp, DateUtils,
@@ -22,8 +22,8 @@ type
     BitBtn3search: TBitBtn;
     BitBtn4info: TSpeedButton;
     BitBtn5conf: TSpeedButton;
-    BitBtn5print: TSpeedButton;
-    BitBtn6pdf: TSpeedButton;
+    BitBtn6print: TSpeedButton;
+    BitBtn7pdf: TSpeedButton;
     Edit4date: TDateEdit;
     Edit1nip: TEdit;
     Edit2regon: TEdit;
@@ -51,8 +51,8 @@ type
     procedure BitBtn3searchClick(Sender: TObject);
     procedure BitBtn4infoClick(Sender: TObject);
     procedure BitBtn5confClick(Sender: TObject);
-    procedure BitBtn5printClick(Sender: TObject);
-    procedure BitBtn6pdfClick(Sender: TObject);
+    procedure BitBtn6printClick(Sender: TObject);
+    procedure BitBtn7pdfClick(Sender: TObject);
     procedure Edit1nipKeyPress(Sender: TObject; var Key: char);
     procedure Edit2regonKeyPress(Sender: TObject; var Key: char);
     procedure Edit3bankKeyPress(Sender: TObject; var Key: char);
@@ -63,9 +63,11 @@ type
     procedure mm3searchClick(Sender: TObject);
     procedure mm4infoClick(Sender: TObject);
     procedure mm5configClick(Sender: TObject);
+    procedure mm6exitClick(Sender: TObject);
     procedure PixieHtml1AnchorClick(Sender: TObject; const Url: string);
     function PixieHtml1ElementClick(Sender: TObject; El: TObject): boolean;
   private
+    appVersion: string;
     pathProgram: string;
     pathDataNew: string;
     pathDataOld: string;
@@ -103,6 +105,7 @@ type
     procedure pixiePDF(filename: string);
     procedure pixieUnfoldAll;
     procedure backupData(force: boolean = False);
+    procedure loadImageList;
   public
 
   end;
@@ -120,6 +123,7 @@ implementation
 
 procedure TForm1.FormCreate(Sender: TObject);
 begin
+  appVersion:= GetAppVersion(Application.ExeName);
   pathProgram := ExtractFilePath(Application.ExeName);
   pathDataNew := pathProgram + 'Potwierdzenia\';
   pathDataOld := 'C:\Bialy_Mis\Potwierdzenia\';
@@ -169,6 +173,11 @@ end;
 procedure TForm1.mm5configClick(Sender: TObject);
 begin
   BitBtn5confClick(Sender);
+end;
+
+procedure TForm1.mm6exitClick(Sender: TObject);
+begin
+  Close;
 end;
 
 procedure TForm1.PixieHtml1AnchorClick(Sender: TObject; const Url: string);
@@ -253,7 +262,7 @@ begin
       end;
       'config_backup':
       begin
-        backupData(true);
+        backupData(True);
       end;
       else
       begin
@@ -548,6 +557,7 @@ begin
   end
   else
   begin
+    if (modeIsResultView) then Exit;
     PixieHtml1.Zoom := 1;
     htmlStrings.Text := LoadResourceStr('ABOUT2_HTML');
     showHtmlStrings();
@@ -558,7 +568,7 @@ end;
 
 procedure TForm1.FormDestroy(Sender: TObject);
 begin
-  backupData(false);
+  backupData(False);
 
   htmlStrings.Free;
   mainIni.Free;
@@ -671,12 +681,23 @@ end;
 procedure TForm1.BitBtn4infoClick(Sender: TObject);
 var
   d: double;
+  s: string;
+  p: integer;
 begin
   //shows information
   modeIsConfiguration := False;
   modeIsResultView := False;
   PixieHtml1.SetFocus;
-  htmlStrings.Text := LoadResourceStr('ABOUT1_HTML');
+  s:= appVersion;
+  p:= Pos('.', s);
+  p:= Pos('.', s, p + 1);
+  if (p > 0) then
+  begin
+    Insert('<span style="font-size: 50%;">', s, p);
+    s:= s + '</span>';
+  end;
+  htmlStrings.Text := LoadResourceStr('ABOUT1_HTML').Replace
+      ('{field_appversion}', s);
   showHtmlStrings();
   d := 0.50;
   while (d < 0.90) do
@@ -695,13 +716,13 @@ begin
   showConfig;
 end;
 
-procedure TForm1.BitBtn5printClick(Sender: TObject);
+procedure TForm1.BitBtn6printClick(Sender: TObject);
 begin
   if (not modeIsResultView) then Exit;
   pixiePrint;
 end;
 
-procedure TForm1.BitBtn6pdfClick(Sender: TObject);
+procedure TForm1.BitBtn7pdfClick(Sender: TObject);
 var
   s: string;
 begin
@@ -766,7 +787,7 @@ end;
 
 procedure TForm1.formSetUp;
 begin
-  Form1.Caption := 'Biały Miś v2.0.1';
+  Form1.Caption := 'Biały Miś ' + appVersion;
   Label1nip.Caption := 'NIP: ';
   Label2regon.Caption := 'REGON: ';
   Label3bank.Caption := 'Numer rachunku bankowego: ';
@@ -776,7 +797,7 @@ begin
   BitBtn3search.Caption := 'Szukaj';
   BitBtn4info.Caption := '';
   BitBtn5conf.Caption := '';
-  BitBtn6pdf.Caption := '';
+  BitBtn7pdf.Caption := '';
   GroupBox1.Caption := '';
   GroupBox2.Caption := '';
   mmMenu.Caption := '&Menu';
@@ -792,8 +813,9 @@ begin
   BitBtn3search.Hint := 'Rozpocznij wyszukiwanie danych';
   BitBtn4info.Hint := 'Aktualna wersja i licencja';
   BitBtn5conf.Hint := 'Ustawienia programu' + LineEnding + 'Kopia danych';
-  BitBtn5conf.Hint := 'Wydrukuj potwierdzenie';
-  BitBtn6pdf.Hint := 'Zapisz potwierdzenie do pdf';
+  BitBtn6print.Hint := 'Wydrukuj potwierdzenie';
+  BitBtn7pdf.Hint := 'Zapisz potwierdzenie do pdf';
+  loadImageList;
 end;
 
 procedure TForm1.htmlConvertStrings(EOLstr: string);
@@ -973,7 +995,7 @@ begin
 
   if (pathBackupInterval > 0) then
   begin
-    i:= DaysBetween(Now, pathBackupLast);
+    i := DaysBetween(Now, pathBackupLast);
     doit := (pathBackupInterval <= i);
   end;
   if force then doit := True;
@@ -998,13 +1020,50 @@ begin
       IntToStr(tsl.Count) + ' plików.<br></h3>' + '<h3>Trwa zapis...</h3>';
     showHtmlStrings;
     packFilesList(fs, tsl);
-    pathBackupLast:= Now;
+    pathBackupLast := Now;
     mainIni.WriteDate('Paths', 'pathBackupLast', pathBackupLast);
     mainIni.UpdateFile;
   finally
     tsl.Free;
   end;
   formClear;
+end;
+
+procedure TForm1.loadImageList;
+var
+  opng: TPortableNetworkGraphic;
+  resname: string;
+  reshandle: TFPResourceHandle;
+  resstream: TResourceStream;
+  i: integer;
+begin
+  //load to ImageList1
+  ImageList1.Clear;
+  ImageList1.Height := 32;
+  ImageList1.Width := 32;
+  ImageList1.Scaled := True;
+  ImageList1.DrawingStyle := dsTransparent;
+  ImageList1.Masked := False;
+
+  opng := TPortableNetworkGraphic.Create;
+  for i := 1 to 10 do
+  begin
+    resname := Format('RES_IMLIST%.2d', [i]);
+    reshandle := FindResource(HInstance, PChar(ResName), RT_RCDATA);
+    if reshandle <> 0 then
+    begin
+      try
+        resstream := TResourceStream.Create(HInstance, resname, RT_RCDATA);
+        opng.LoadFromStream(resstream);
+        ImageList1.Add(opng, nil);
+      finally
+        resstream.Free;
+      end;
+    end;
+  end;
+
+  opng.Free;
+
 end;
 
 
